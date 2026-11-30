@@ -1,0 +1,191 @@
+:root {
+  --abyss: #050a14;
+  --line: #1b3050;
+  --foam: #e8f1ff;
+  --drift: #8fa3c4;
+  --cyan: #4de3ff;
+  --pink: #ff5d8f;
+  --gold: #ffd166;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--abyss);
+  color: var(--foam);
+  font: 1.3rem/1.35 'VT323', ui-monospace, Menlo, monospace;
+  letter-spacing: 0.03em;
+}
+
+#scene { position: fixed; top: 0; left: 0; z-index: -1; image-rendering: pixelated; }
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  max-width: 32rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1, h2, h3, p { margin: 0 0 0.6rem; font-weight: 400; }
+
+header { display: flex; justify-content: space-between; align-items: flex-start; }
+h1 {
+  margin: 0;
+  color: var(--pink);
+  font-size: 2.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-shadow: 3px 3px 0 #4a1230, 0 0 18px #ff5d8f88;
+}
+.tagline { color: var(--drift); font-size: 1.1rem; }
+#altitude {
+  padding: 0.2rem 0.6rem;
+  border: 2px solid var(--line);
+  background: #050a14cc;
+  color: var(--cyan);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The panel starts below the pigeon so the climb stays visible. */
+main {
+  margin-top: max(7rem, calc(46vh - 6rem));
+  padding: 1.25rem;
+  border: 2px solid var(--line);
+  background: #050a14e0;
+  box-shadow: 6px 6px 0 #03070faa;
+}
+main > * { animation: rise 0.35s ease-out both; }
+main[data-phase='asking'] > * { animation-duration: 0.2s; }
+
+h2 { font-size: 1.9rem; line-height: 1.15; }
+main > p { color: var(--drift); }
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--drift);
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+.label::after { content: ''; flex: 1; border-top: 2px dashed var(--line); }
+
+button {
+  padding: 0.55rem 1.2rem;
+  border: 2px solid var(--cyan);
+  border-radius: 0;
+  background: #4de3ff1a;
+  color: var(--cyan);
+  font: inherit;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  box-shadow: 4px 4px 0 #0e2536;
+  cursor: pointer;
+}
+button:hover { background: var(--cyan); color: var(--abyss); }
+button:active { transform: translate(4px, 4px); box-shadow: none; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+form { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+input {
+  flex: 1 1 11rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: #101d33;
+  color: var(--foam);
+  caret-color: var(--pink);
+  font: inherit;
+  font-size: 1.5rem;
+}
+input:focus { border-color: var(--cyan); outline: none; box-shadow: 0 0 14px #4de3ff66; }
+input::placeholder { color: #5d739c; }
+
+.meta { display: flex; justify-content: space-between; color: var(--drift); }
+.seconds { color: var(--cyan); font-size: 1.6rem; line-height: 1; }
+.fuse { height: 8px; margin: 0.4rem 0 1rem; background: var(--line); }
+.fuse i {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+.urgent[data-phase='asking'] .seconds { color: var(--pink); }
+.urgent[data-phase='asking'] .fuse i { background: var(--pink); }
+.feedback { min-height: 1.4em; margin: 0.75rem 0 0; }
+main > .feedback { color: var(--pink); }
+.shake { animation: shake 0.35s; }
+
+.sprite { width: 2rem; height: 2rem; image-rendering: pixelated; }
+
+.legend { display: grid; grid-template-columns: 1fr; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 0.6rem; color: var(--tier); }
+.legend .sprite { width: 1.5rem; height: 1.5rem; }
+.legend b { flex: 1; font-weight: 400; text-align: right; }
+@media (min-width: 30rem) {
+  .legend { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+}
+
+.reveal { margin-bottom: 1rem; text-align: center; }
+.reveal .sprite {
+  width: 6rem;
+  height: 6rem;
+  filter: drop-shadow(0 0 14px var(--tier));
+  animation: bob 1.6s steps(4) infinite;
+}
+.reveal h2 { color: var(--tier); text-transform: uppercase; text-shadow: 0 0 14px var(--tier); }
+.reveal p { margin: 0; }
+.reveal .answer { font-size: 1.6rem; }
+.points { margin: 0; color: var(--tier, var(--gold)); font-size: 4rem; line-height: 1; }
+.reveal .points { animation: slam 0.45s ease-out both; }
+main[data-phase='reveal'] > button { display: block; margin: 0 auto; }
+
+.tiles { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.tiles li { display: grid; place-items: center; padding: 0.35rem; border: 2px solid var(--tier); }
+
+pre {
+  padding: 0.75rem;
+  border: 2px dashed var(--line);
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+ol { margin: 0 0 1rem; padding: 0; list-style: none; }
+ol li { margin-bottom: 0.9rem; padding-left: 0.75rem; border-left: 4px solid var(--tier); }
+ol b, ol small { display: block; font-weight: 400; }
+ol b { color: var(--tier); }
+ol small { color: var(--drift); font-size: 1.05rem; }
+
+footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: var(--drift);
+  font-size: 1rem;
+  text-align: center;
+  text-shadow: 0 0 6px var(--abyss), 0 0 6px var(--abyss);
+}
+
+/* Wide screens: move the title and altitude to the corners, clear of the tower. */
+@media (min-width: 62rem) {
+  header { position: fixed; top: 1.25rem; right: 1.5rem; left: 1.5rem; }
+  main { margin-top: calc(46vh - 1rem); }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+@keyframes slam { from { opacity: 0; transform: scale(2.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
