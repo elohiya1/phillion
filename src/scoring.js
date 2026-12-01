@@ -5,7 +5,7 @@ const tier = (label, points, emoji, color, icon) => ({ label, points, emoji, col
 export const TIERS = {
   miss:     tier('Incomplete pass',    0,   '⬛', '#7d93b8', 'football'),
   tourist:  tier('Tourist',            10,  '⬜', '#d7e1f2', 'camera'),
-  clever:   tier("Pat's-or-Geno's",    15,  '🟧', '#ff9f43', 'cheesesteak'),
+  clever:   tier("Wawa",    15,  '🟧', '#ff9f43', 'cheesesteak'),
   local:    tier('Local',              30,  '🟦', '#4de3ff', 'pretzel'),
   jawn:     tier('Certified Jawn',     60,  '🟥', '#ff5d8f', 'waterIce'),
   deep:     tier('Locust Walk Legend', 85,  '🟪', '#bfa7ff', 'leaf'),

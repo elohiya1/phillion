@@ -77,7 +77,7 @@ function readyView() {
   return [
     label(`Daily climb · ${state.date}`),
     el('h2', {}, `${state.promptIds.length} prompts. ${SECONDS_PER_QUESTION} seconds each.`),
-    el('p', {}, 'The rarer your correct answer, the higher you fly toward Billy Penn.'),
+    el('p', {}, 'The rarer your correct answer, the higher you fly toward William Penn.'),
     el('ul', { className: 'legend' }, ...legend),
     focused(el('button', { onclick: next }, 'Start climbing')),
   ];
