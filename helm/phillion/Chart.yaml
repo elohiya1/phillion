@@ -1,0 +1,7 @@
+apiVersion: v2
+name: phillion
+description: Helm chart for deploying our Phillion trivia game
+type: application
+
+version: 0.1.0
+appVersion: "0.1.0"

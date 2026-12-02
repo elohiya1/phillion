@@ -3,6 +3,8 @@ kind: Service
 
 metadata:
   name: phillion-service
+  labels:
+    app: phillion
 
 spec:
   type: ClusterIP
@@ -11,6 +13,7 @@ spec:
     app: phillion
 
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 80
       targetPort: 8080
