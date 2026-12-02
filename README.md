@@ -1,5 +1,7 @@
 # Phillion
 
+doc link: https://docs.google.com/document/d/1wfbiv7sh7MEIE5Ycq432dyrxNBM6B5rruxZUHu1Jdz4/edit?tab=t.0 
+
 A daily Philadelphia + Penn trivia game, inspired by [Krillion](https://krillion.io).
 Answer 7 prompts, 25 seconds each. The rarer your correct answer, the higher you
 climb up City Hall.
