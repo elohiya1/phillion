@@ -8,11 +8,11 @@ Quick overview of DevOps topics / tools used:
 
 Concepts used: 
 
-. Containers & Packaging: Docker, ECR
+* Containers & Packaging: Docker, ECR
   + also used this with . Orchestration & Hosting - ECS / Fargate
-. Developer Experience - using kind for Local Kubernetes development 
-. Deployment and Configuration - Helm charts
-. CI/CD - GitHub Actions to run Automated tests in CI 
+* Developer Experience - using kind for Local Kubernetes development 
+* Deployment and Configuration - Helm charts
+* CI/CD - GitHub Actions to run Automated tests in CI 
 
 1. Containers & Packaging - Docker
    
